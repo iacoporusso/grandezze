@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grandezze – prototipo</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSI3NiIgZmlsbD0iI0E5RTJFRSIvPgogIDxkZWZzPjxjbGlwUGF0aCBpZD0iYyI+PHJlY3QgeD0iMTIwIiB5PSIxMjAiIHdpZHRoPSIyNzIiIGhlaWdodD0iMjcyIiByeD0iMzQiLz48L2NsaXBQYXRoPjwvZGVmcz4KICA8ZyBjbGlwLXBhdGg9InVybCgjYykiPgogICAgPHJlY3QgeD0iMTIwIiB5PSIxMjAiIHdpZHRoPSIyNzIiIGhlaWdodD0iMjcyIiBmaWxsPSIjZmZmIi8+CiAgICA8cmVjdCB4PSIxMjAiIHk9IjMyNCIgd2lkdGg9IjY4IiBoZWlnaHQ9IjY4IiBmaWxsPSIjMTdCNEQ0Ii8+CiAgICA8cmVjdCB4PSIxODgiIHk9IjI2NiIgd2lkdGg9IjY4IiBoZWlnaHQ9IjEyNiIgZmlsbD0iIzE3QjRENCIvPgogICAgPHJlY3QgeD0iMjU2IiB5PSIxOTYiIHdpZHRoPSI2OCIgaGVpZ2h0PSIxOTYiIGZpbGw9IiNGN0M4NDMiLz4KICAgIDxyZWN0IHg9IjMyNCIgeT0iMTIwIiB3aWR0aD0iNjgiIGhlaWdodD0iMjcyIiBmaWxsPSIjMTdCNEQ0Ii8+CiAgPC9nPgogIDxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzExMSIgc3Ryb2tlLXdpZHRoPSIxNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICAgIDxwYXRoIGQ9Ik0xODggMTIwVjM5Mk0yNTYgMTIwVjM5Mk0zMjQgMTIwVjM5MiIvPgogICAgPHBhdGggZD0iTTEyMCAzMjRIMTg4VjI2NkgyNTZWMTk2SDMyNFYxMjAiLz4KICAgIDxyZWN0IHg9IjEyMCIgeT0iMTIwIiB3aWR0aD0iMjcyIiBoZWlnaHQ9IjI3MiIgcng9IjM0Ii8+CiAgPC9nPgo8L3N2Zz4K">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@400;500;700&display=swap">
+<style>
+/* VOICE: gioco quotidiano del Post, sobrio e chiaro, come una pagina del giornale
+   IDEA: un righello verticale delle grandezze su cui si trascinano le schede
+   PICTURE: la linea stessa, con le schede già collocate e la nuova scheda da trascinare
+   COLOUR and TYPE: bianco, inchiostro scuro, azzurro Post #17B4D4; Georgia per i testi delle schede, Red Hat Text per numeri e interfaccia
+   LAYOUT: colonna unica da telefono: intestazione, scheda da trascinare, linea, barra di conferma in basso */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121417);--ink:light-dark(#1b1d21,#eceef1);--mute:light-dark(#6b7078,#9aa0a8);
+--line:light-dark(#dfe3e8,#2c3036);--card:light-dark(#f5f7f9,#1c1f24);--az:#17B4D4;--az2:light-dark(#0f7f97,#5fd0e6);
+--ok:light-dark(#23874f,#4cc37f);--ko:light-dark(#c93b3b,#ee6b6b);--okbg:light-dark(#e7f5ec,#173324);--kobg:light-dark(#fbeaea,#3a1d1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:520px;margin:0 auto;padding:0 16px 140px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 10px;border-bottom:1px solid var(--line)}
+.logo{font:700 26px/1 Georgia,serif;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.meta{font-size:14px;color:var(--mute);text-align:right}
+.score{font-weight:700;font-size:16px;color:var(--ink)}
+button{font:inherit;cursor:pointer}
+.btn{display:block;width:100%;min-height:52px;border:0;border-radius:10px;background:var(--az);color:#fff;font-weight:700;font-size:17px}
+.btn:disabled{background:var(--line);color:var(--mute);cursor:default}
+.btn.ghost{background:transparent;color:var(--az2);border:2px solid var(--az)}
+.btn:focus-visible,.card.pending:focus-visible{outline:3px solid var(--az2);outline-offset:2px}
+/* schermata iniziale: fondo azzurro dell'icona, come le copertine dei giochi del NYT */
+#intro{position:fixed;inset:0;z-index:20;background:#A9E2EE;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 24px calc(24px + env(safe-area-inset-bottom));overflow-y:auto}
+.splash-logo{width:92px;height:92px;margin:0 0 18px;flex:none}
+#intro h1{font:700 clamp(42px,12vw,54px)/1 Georgia,serif;letter-spacing:-.02em;margin:0 0 14px}
+#intro .lead{font:400 clamp(20px,5.6vw,24px)/1.3 Georgia,serif;max-width:20em;margin:0 0 12px;text-wrap:balance}
+#intro .sub{font:400 16px/1.4 Georgia,serif;max-width:23em;margin:0 0 30px;color:#2a3b40;text-wrap:balance}
+.pill{min-width:210px;min-height:54px;padding:0 48px;border:0;border-radius:999px;background:#121212;color:#fff;font:700 18px "Red Hat Text",sans-serif;letter-spacing:.01em}
+.pill:hover{background:#2b2b2b}.pill:focus-visible{outline:3px solid #111;outline-offset:3px}
+.issue{margin-top:34px;font-size:16px;line-height:1.45}
+.issue b{display:block;font-size:19px}
+/* in alto: contatore e scheda da trascinare */
+.now{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line)}
+.now small{color:var(--mute);font-size:14px;font-weight:500}
+.tray{margin-top:8px;min-height:96px;border:2px dashed var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;padding:8px 12px;color:var(--mute);font-size:14px;text-align:center}
+.tray.has{display:block;border:0;padding:0;text-align:left}
+.tray .card::before{display:none}
+.axis{font-size:13px;color:var(--mute);text-align:center;margin:10px 0 4px}
+/* linea e schede */
+.line{position:relative;padding-left:22px}
+.line::before{content:"";position:absolute;left:7px;top:0;bottom:0;width:2px;background:var(--line)}
+.card{position:relative;background:var(--card);border-radius:10px;padding:10px 12px;border:2px solid transparent}
+.card::before{content:"";position:absolute;left:-20px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--bg);border:2px solid var(--mute)}
+.card .t{font:400 16px/1.3 Georgia,serif}
+.card .d{font-size:13px;color:var(--mute);margin-top:2px}
+.card .v{font:700 19px/1.2 "Red Hat Text",sans-serif;white-space:nowrap}
+.card .u{font-weight:400;font-size:14px;color:var(--mute)}
+.card .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:4px}
+.card.start{border-color:var(--az)}.card.start::before{background:var(--az);border-color:var(--az)}
+.card.ok{background:var(--okbg);border-color:var(--ok)}.card.ok::before{background:var(--ok);border-color:var(--ok)}
+.card.ko{background:var(--kobg);border-color:var(--ko)}.card.ko::before{background:var(--ko);border-color:var(--ko)}
+.card.pending{border:2px solid var(--az);background:var(--bg);box-shadow:0 2px 8px rgba(0,0,0,.08);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.card.pending::before{background:var(--az);border-color:var(--az)}
+.card.pending .v{color:var(--az2)}
+.hint{font-size:13px;font-weight:700;color:var(--az2);white-space:nowrap}
+.floating{position:fixed;z-index:30;margin:0;pointer-events:none;cursor:grabbing;box-shadow:0 12px 30px rgba(0,0,0,.25);transform:rotate(-1.5deg)}
+.floating::before{display:none}
+.drop{height:var(--h,80px);border:2px dashed var(--az);border-radius:10px;background:color-mix(in srgb,var(--az) 12%,transparent)}
+.card.new{animation:pop .5s ease}
+@keyframes pop{from{transform:scale(.96);opacity:.3}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.card.new{animation:none}.floating{transform:none}}
+.gap{height:8px}
+body.dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
+/* barra in basso */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.bar .in{max-width:488px;margin:0 auto}
+.msg{font-weight:700;margin:0 0 8px;font-size:16px}
+.msg.ok{color:var(--ok)}.msg.ko{color:var(--ko)}
+.msg span{font-weight:400;color:var(--ink)}
+/* fine */
+#end h1{font:700 30px/1.1 Georgia,serif;margin:28px 0 6px}
+.big{font:700 clamp(64px,22vw,96px)/1 Georgia,serif;color:var(--az2);margin:6px 0}
+.squares{display:flex;gap:6px;margin:12px 0 20px;flex-wrap:wrap}
+.squares i{width:26px;height:26px;border-radius:5px;background:var(--ok)}.squares i.ko{background:var(--ko)}
+.list{margin:22px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.list li{padding:10px 0;border-bottom:1px solid var(--line);font:400 15px/1.4 Georgia,serif}
+.list b{font:700 16px "Red Hat Text",sans-serif;white-space:nowrap}
+.list .u{font:400 14px "Red Hat Text",sans-serif;color:var(--mute)}
+.list a{color:var(--az2);font-family:"Red Hat Text",sans-serif;font-size:14px}
+.copied{font-size:14px;color:var(--ok);min-height:20px;margin:6px 0}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header id="top" class="hide">
+    <div class="logo"><svg viewBox="0 0 512 512" width="34" height="34" aria-hidden="true">
+  <rect width="512" height="512" rx="76" fill="#A9E2EE"/>
+  <defs><clipPath id="c"><rect x="120" y="120" width="272" height="272" rx="34"/></clipPath></defs>
+  <g clip-path="url(#c)">
+    <rect x="120" y="120" width="272" height="272" fill="#fff"/>
+    <rect x="120" y="324" width="68" height="68" fill="#17B4D4"/>
+    <rect x="188" y="266" width="68" height="126" fill="#17B4D4"/>
+    <rect x="256" y="196" width="68" height="196" fill="#F7C843"/>
+    <rect x="324" y="120" width="68" height="272" fill="#17B4D4"/>
+  </g>
+  <g fill="none" stroke="#111" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M188 120V392M256 120V392M324 120V392"/>
+    <path d="M120 324H188V266H256V196H324V120"/>
+    <rect x="120" y="120" width="272" height="272" rx="34"/>
+  </g>
+</svg>Grandezze</div>
+    <div class="meta" id="date">30 novembre 2026</div>
+  </header>
+
+  <section id="intro">
+    <svg class="splash-logo" viewBox="110 110 292 292" aria-hidden="true">
+      <defs><clipPath id="c2"><rect x="120" y="120" width="272" height="272" rx="34"/></clipPath></defs>
+      <g clip-path="url(#c2)">
+        <rect x="120" y="120" width="272" height="272" fill="#fff"/>
+        <rect x="120" y="324" width="68" height="68" fill="#17B4D4"/>
+        <rect x="188" y="266" width="68" height="126" fill="#17B4D4"/>
+        <rect x="256" y="196" width="68" height="196" fill="#F7C843"/>
+        <rect x="324" y="120" width="68" height="272" fill="#17B4D4"/>
+      </g>
+      <g fill="none" stroke="#111" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M188 120V392M256 120V392M324 120V392"/>
+        <path d="M120 324H188V266H256V196H324V120"/>
+        <rect x="120" y="120" width="272" height="272" rx="34"/>
+      </g>
+    </svg>
+    <h1>Grandezze</h1>
+    <p class="lead">Otto quantità, una è già al suo posto. Metti in fila le altre sette, dalla più piccola alla più grande.</p>
+    <p class="sub">Ogni quantità appartiene a un diverso ordine di grandezza (1, 10, 100, 1000…).</p>
+    <button class="pill" id="go">Gioca</button>
+    <div class="issue"><b>30 novembre 2026</b>N. 1<br>Partita di prova</div>
+  </section>
+
+  <section id="game" class="hide">
+    <div class="now">
+      <div style="display:flex;justify-content:space-between;align-items:baseline">
+        <small id="count"></small><span class="score" id="score"></span>
+      </div>
+      <div class="tray" id="tray"></div>
+    </div>
+    <div class="axis">↑ più grande</div>
+    <div class="line" id="line"></div>
+    <div class="axis">↓ più piccolo</div>
+  </section>
+
+  <section id="end" class="hide">
+    <h1>Hai finito</h1>
+    <div class="big" id="final"></div>
+    <div class="squares" id="sq"></div>
+    <button class="btn" id="copy">Copia il risultato</button>
+    <div class="copied" id="copied" aria-live="polite"></div>
+    <button class="btn ghost" id="again">Gioca di nuovo</button>
+    <ul class="list" id="sol"></ul>
+  </section>
+</div>
+
+<div class="bar hide" id="bar"><div class="in">
+  <p class="msg hide" id="msg" aria-live="polite"></p>
+  <button class="btn" id="act" disabled>Trascina la quantità sulla linea</button>
+</div></div>
+
+<script>
+{
+const P='https://www.ilpost.it/';
+const DATA=[
+ {t:'Residenti nel comune di Milano',d:'Al 1° gennaio 2026',v:1362863,s:'1.362.863',u:'abitanti',src:'Istat',start:true},
+ {t:'Deputati che hanno votato a favore del ddl sull\'antisemitismo',d:'Voto finale alla Camera, 17 novembre',v:147,s:'147',u:'deputati',src:'Il Post',url:P+'2026/11/18/disegno-di-legge-antisemitismo-approvato/'},
+ {t:'Istituzioni scolastiche statali in Italia',d:'Quasi tutte hanno ricevuto un falso allarme bomba l\'11 novembre',v:7476,s:'7.476',u:'istituzioni',src:'Il Post',url:P+'2026/11/11/allarmi-bomba-scuole/'},
+ {t:'Occupati in Italia',d:'Settembre 2026, dipendenti e autonomi',v:24328000,s:'24,3 milioni',u:'di persone',src:'Istat',url:'https://www.istat.it/comunicato-stampa/occupati-e-disoccupati-dati-provvisori-settembre-2026/'},
+ {t:'Centimetri di neve fresca caduti sul Monte Zoncolan',d:'Nelle nevicate di fine novembre',v:42,s:'42',u:'centimetri',src:'Il Post',url:P+'2026/11/27/neve-alpi-fine-novembre/'},
+ {t:'Valore degli obici forniti dall\'Italia all\'Ucraina',d:'Stima del Kiel Institute',v:1.93e8,s:'193 milioni',u:'di euro',src:'Il Post',url:'https://ilpost.it/2026/11/25/accordo-ucraina-campo-largo-centrosinistra'},
+ {t:'Bambini nati in Italia',d:'Nel 2025',v:355772,s:'355.772',u:'nati',src:'Istat',url:'https://www.istat.it/comunicato-stampa/natalita-e-fecondita-della-popolazione-residente-anno-2025/'},
+ {t:'Valore della legge di bilancio per il 2027',d:'Approvata dal governo il 28 ottobre',v:2.6e10,s:'26 miliardi',u:'di euro',src:'Il Post',url:P+'2026/10/28/disegno-di-legge-di-bilancio-2027-cosa-contiene/'}
+];
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const start=DATA.find(x=>x.start), deck=DATA.filter(x=>!x.start);
+let placed,idx,pick,res,phase,last,pickDir='',drag=null;
+
+function reset(){placed=[{...start,st:'start'}];idx=0;pick=null;res=[];phase='pick';last=null;drag=null}
+function cur(){return deck[idx]}
+function correctSlot(v){let i=0;while(i<placed.length&&placed[i].v>v)i++;return i} // placed in ordine decrescente
+
+function cardHTML(c,cls){
+  return `<div class="card ${cls||''}"><div class="t">${esc(c.t)}</div><div class="row"><span class="v">${esc(c.s)} <span class="u">${esc(c.u)}</span></span></div></div>`;
+}
+function pendHTML(c){
+  return `<div class="card pending" id="pend" tabindex="0" role="button" aria-label="${esc(c.t)}. Trascinala sulla linea, oppure usa le frecce su e giù e premi Invio per confermare."><div class="t">${esc(c.t)}</div><div class="d">${esc(c.d)}</div><div class="row"><span class="v">?</span><span class="hint">↕ Trascina</span></div></div>`;
+}
+function render(){
+  $('count').textContent=`Quantità ${idx+1} di ${deck.length}`;
+  {const n=res.filter(Boolean).length;$('score').textContent=n===1?'1 punto':`${n} punti`;}
+  const c=cur(),tray=$('tray');
+  if(phase==='pick'){
+    tray.style.minHeight=drag?drag.h+'px':'';
+    if(pick===null&&!drag){tray.className='tray has';tray.innerHTML=pendHTML(c)}
+    else{tray.className='tray';tray.textContent=drag?'Rilascia la quantità sopra, sotto o in mezzo alle altre':'Puoi ancora spostarla. Poi conferma in basso.'}
+  }else tray.className='tray hide';
+  const at=phase==='pick'?(drag?drag.target:pick):null;
+  let h='';
+  for(let i=0;i<=placed.length;i++){
+    if(at===i)h+=(drag?`<div class="drop" style="--h:${drag.h}px"></div>`:pendHTML(c))+'<div class="gap"></div>';
+    if(i<placed.length){const p=placed[i];h+=cardHTML(p,(p.st||'')+(p===last?' new':''))+'<div class="gap"></div>'}
+  }
+  $('line').innerHTML=h;
+  const act=$('act'),msg=$('msg');
+  if(phase==='pick'){
+    msg.classList.add('hide');
+    act.disabled=pick===null||!!drag;
+    act.textContent=pick===null?'Trascina la quantità sulla linea':'Conferma la posizione';
+  }else{
+    const ok=res[res.length-1];
+    msg.className='msg '+(ok?'ok':'ko');
+    msg.innerHTML=ok?`Giusto! <span>${esc(c.s)} ${esc(c.u)}</span>`:`Sbagliato. <span>Erano ${esc(c.s)} ${esc(c.u)}: ${pickDir}.</span>`;
+    act.disabled=false;
+    act.textContent=idx+1<deck.length?'Prossima quantità':'Vedi il risultato';
+  }
+}
+function confirm(){
+  const c=cur(),cs=correctSlot(c.v),ok=pick===cs;
+  pickDir=cs<pick?'andava più in alto':'andava più in basso';
+  res.push(ok);
+  last={...c,st:ok?'ok':'ko'};
+  placed.splice(cs,0,last);
+  phase='reveal';pick=null;render();
+  const el=document.querySelector('.card.new');
+  if(el)el.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});
+}
+function next(){
+  idx++;
+  if(idx>=deck.length)return finish();
+  phase='pick';pick=null;last=null;render();
+  scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+}
+
+/* trascinamento: la scheda segue il dito, la linea mostra dove cadrebbe */
+function targetAt(y){
+  const lineTop=$('line').getBoundingClientRect().top;
+  const nowBottom=document.querySelector('.now').getBoundingClientRect().bottom;
+  if(y<Math.max(lineTop,nowBottom)-6)return null;
+  // le schede sotto il segnaposto sono spostate in giù: si misurano come se non ci fosse
+  const shift=drag&&drag.target!==null?drag.h+8:0;
+  let i=0;
+  for(const el of $('line').querySelectorAll('.card:not(.pending)')){
+    const r=el.getBoundingClientRect();
+    const top=r.top-(shift&&i>=drag.target?shift:0);
+    if(y>top+r.height/2)i++;else break;
+  }
+  return i;
+}
+function retarget(){const t=targetAt(drag.y);if(t!==drag.target){drag.target=t;render()}}
+function moveTo(x,y){
+  drag.x=x;drag.y=y;
+  drag.g.style.left=(x-drag.dx)+'px';drag.g.style.top=(y-drag.dy)+'px';
+  retarget();
+}
+function tick(){
+  if(!drag)return;
+  const nowBottom=document.querySelector('.now').getBoundingClientRect().bottom;
+  const barTop=$('bar').getBoundingClientRect().top;
+  let v=0;
+  if(drag.y>barTop-70)v=Math.min(16,4+(drag.y-(barTop-70))/4);
+  else if(drag.y<nowBottom+60&&scrollY>0)v=-Math.min(16,4+((nowBottom+60)-drag.y)/4);
+  if(v){scrollBy(0,v);retarget()}
+  drag.raf=requestAnimationFrame(tick);
+}
+document.addEventListener('pointerdown',e=>{
+  const el=e.target.closest&&e.target.closest('#pend');
+  if(!el||phase!=='pick'||drag||e.button>0)return;
+  e.preventDefault();
+  const r=el.getBoundingClientRect();
+  const g=el.cloneNode(true);g.removeAttribute('id');g.removeAttribute('tabindex');g.classList.add('floating');
+  g.style.width=r.width+'px';
+  document.body.appendChild(g);document.body.classList.add('dragging');
+  drag={g,dx:e.clientX-r.left,dy:e.clientY-r.top,h:Math.round(r.height),x:e.clientX,y:e.clientY,target:pick,raf:0};
+  render();moveTo(e.clientX,e.clientY);
+  drag.raf=requestAnimationFrame(tick);
+});
+document.addEventListener('pointermove',e=>{if(drag){e.preventDefault();moveTo(e.clientX,e.clientY)}},{passive:false});
+function endDrag(e){
+  if(!drag)return;
+  cancelAnimationFrame(drag.raf);drag.g.remove();document.body.classList.remove('dragging');
+  const t=e.type==='pointerup'?drag.target:null;
+  drag=null;
+  if(t!==null)pick=t;
+  render();
+  const p=$('pend');if(p)p.focus({preventScroll:true});
+}
+document.addEventListener('pointerup',endDrag);
+document.addEventListener('pointercancel',endDrag);
+/* da tastiera: frecce per spostare, Invio per confermare */
+document.addEventListener('keydown',e=>{
+  if(phase!=='pick'||drag||!(e.target.closest&&e.target.closest('#pend')))return;
+  if(e.key==='ArrowDown')pick=pick===null?0:Math.min(placed.length,pick+1);
+  else if(e.key==='ArrowUp')pick=pick===null?0:Math.max(0,pick-1);
+  else if(e.key==='Enter'&&pick!==null){e.preventDefault();confirm();return}
+  else return;
+  e.preventDefault();render();
+  const p=$('pend');p.focus({preventScroll:true});p.scrollIntoView({block:'nearest'});
+});
+
+function shareText(){
+  const n=res.filter(Boolean).length;
+  return `Grandezze · N. 1 · 30/11/2026\n${res.map(x=>x?'🟩':'🟥').join('')}\n${n}/${deck.length}`;
+}
+function finish(){
+  $('game').classList.add('hide');$('bar').classList.add('hide');$('end').classList.remove('hide');
+  const n=res.filter(Boolean).length;
+  $('final').textContent=`${n}/${deck.length}`;
+  $('sq').innerHTML=res.map(x=>`<i class="${x?'':'ko'}" title="${x?'giusto':'sbagliato'}"></i>`).join('');
+  $('copied').textContent='';
+  const sorted=[...DATA].sort((a,b)=>b.v-a.v);
+  $('sol').innerHTML=sorted.map(d=>`<li><b>${esc(d.s)}</b> <span class="u">${esc(d.u)}</span><br>${esc(d.t)} · ${d.url?`<a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.src)}</a>`:esc(d.src)}</li>`).join('');
+  scrollTo({top:0});
+}
+function begin(){
+  reset();
+  $('intro').classList.add('hide');$('end').classList.add('hide');$('top').classList.remove('hide');
+  $('game').classList.remove('hide');$('bar').classList.remove('hide');
+  render();scrollTo({top:0});
+}
+
+$('go').addEventListener('click',begin);
+$('again').addEventListener('click',begin);
+$('act').addEventListener('click',()=>{
+  if(phase==='pick'&&pick!==null)confirm();
+  else if(phase==='reveal')next();
+});
+$('copy').addEventListener('click',async()=>{
+  const t=shareText();
+  try{await navigator.clipboard.writeText(t);$('copied').textContent='Risultato copiato.'}
+  catch(_){$('copied').textContent=t}
+});
+}
+</script>
+</body>
+</html>
