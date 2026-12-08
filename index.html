@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grandezze – prototipo</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSI3NiIgZmlsbD0iI0E5RTJFRSIvPgogIDxkZWZzPjxjbGlwUGF0aCBpZD0iYyI+PHJlY3QgeD0iMTIwIiB5PSIxMjAiIHdpZHRoPSIyNzIiIGhlaWdodD0iMjcyIiByeD0iMzQiLz48L2NsaXBQYXRoPjwvZGVmcz4KICA8ZyBjbGlwLXBhdGg9InVybCgjYykiPgogICAgPHJlY3QgeD0iMTIwIiB5PSIxMjAiIHdpZHRoPSIyNzIiIGhlaWdodD0iMjcyIiBmaWxsPSIjZmZmIi8+CiAgICA8cmVjdCB4PSIxMjAiIHk9IjMyNCIgd2lkdGg9IjY4IiBoZWlnaHQ9IjY4IiBmaWxsPSIjMTdCNEQ0Ii8+CiAgICA8cmVjdCB4PSIxODgiIHk9IjI2NiIgd2lkdGg9IjY4IiBoZWlnaHQ9IjEyNiIgZmlsbD0iIzE3QjRENCIvPgogICAgPHJlY3QgeD0iMjU2IiB5PSIxOTYiIHdpZHRoPSI2OCIgaGVpZ2h0PSIxOTYiIGZpbGw9IiNGN0M4NDMiLz4KICAgIDxyZWN0IHg9IjMyNCIgeT0iMTIwIiB3aWR0aD0iNjgiIGhlaWdodD0iMjcyIiBmaWxsPSIjMTdCNEQ0Ii8+CiAgPC9nPgogIDxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzExMSIgc3Ryb2tlLXdpZHRoPSIxNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICAgIDxwYXRoIGQ9Ik0xODggMTIwVjM5Mk0yNTYgMTIwVjM5Mk0zMjQgMTIwVjM5MiIvPgogICAgPHBhdGggZD0iTTEyMCAzMjRIMTg4VjI2NkgyNTZWMTk2SDMyNFYxMjAiLz4KICAgIDxyZWN0IHg9IjEyMCIgeT0iMTIwIiB3aWR0aD0iMjcyIiBoZWlnaHQ9IjI3MiIgcng9IjM0Ii8+CiAgPC9nPgo8L3N2Zz4K">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9Ijc2IiBmaWxsPSIjQTlFMkVFIi8+PGRlZnM+PGNsaXBQYXRoIGlkPSJmIj48cmVjdCB4PSIxMjAiIHk9IjEyMCIgd2lkdGg9IjI3MiIgaGVpZ2h0PSIyNzIiIHJ4PSIzNCIvPjwvY2xpcFBhdGg+PC9kZWZzPjxnIGNsaXAtcGF0aD0idXJsKCNmKSI+PHJlY3QgeD0iMTIwIiB5PSIxMjAiIHdpZHRoPSIyNzIiIGhlaWdodD0iMjcyIiBmaWxsPSIjQTlFMkVFIi8+PHBhdGggZD0iTTE4OCAxMjBWMzkyTTI1NiAxMjBWMzkyTTMyNCAxMjBWMzkyIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMTYiLz48ZyBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMTYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxyZWN0IHg9IjEyMCIgeT0iMzI0IiB3aWR0aD0iNjgiIGhlaWdodD0iNjgiIGZpbGw9IiMxN0I0RDQiLz48cmVjdCB4PSIxODgiIHk9IjI2NiIgd2lkdGg9IjY4IiBoZWlnaHQ9IjEyNiIgZmlsbD0iIzE3QjRENCIvPjxyZWN0IHg9IjI1NiIgeT0iMTk2IiB3aWR0aD0iNjgiIGhlaWdodD0iMTk2IiBmaWxsPSIjRjdDODQzIi8+PHJlY3QgeD0iMzI0IiB5PSIxMjAiIHdpZHRoPSI2OCIgaGVpZ2h0PSIyNzIiIGZpbGw9IiMxN0I0RDQiLz48L2c+PC9nPjxyZWN0IHg9IjEyMCIgeT0iMTIwIiB3aWR0aD0iMjcyIiBoZWlnaHQ9IjI3MiIgcng9IjM0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMTYiLz48L3N2Zz4=">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@400;500;600;700&display=swap">
 <style>
 /* VOICE: gioco quotidiano del Post, sobrio e chiaro, come una pagina del giornale
    IDEA: un righello verticale delle grandezze su cui si trascinano le schede
    PICTURE: la linea stessa, con le schede già collocate e la nuova scheda da trascinare
-   COLOUR and TYPE: bianco, inchiostro scuro, azzurro Post #17B4D4; Georgia per i testi delle schede, Red Hat Text per numeri e interfaccia
+   COLOUR and TYPE: bianco, inchiostro scuro, azzurro Post #17B4D4; solo Red Hat Text, in pesi diversi (400 testo, 500 titoli delle schede, 600 etichette, 700 numeri e titoli)
+   SCALA: 13px (minimo, mai sotto) · 14 · 15 (testo) · 17 · 20 · titoli grandi
    LAYOUT: colonna unica da telefono: intestazione, scheda da trascinare, linea, barra di conferma in basso */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#121417);--ink:light-dark(#1b1d21,#eceef1);--mute:light-dark(#6b7078,#9aa0a8);
@@ -19,31 +20,49 @@
 --ok:light-dark(#23874f,#4cc37f);--ko:light-dark(#c93b3b,#ee6b6b);--okbg:light-dark(#e7f5ec,#173324);--kobg:light-dark(#fbeaea,#3a1d1d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:520px;margin:0 auto;padding:0 16px 140px}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 10px;border-bottom:1px solid var(--line)}
-.logo{font:700 26px/1 Georgia,serif;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
-.meta{font-size:14px;color:var(--mute);text-align:right}
-.score{font-weight:700;font-size:16px;color:var(--ink)}
+.logo{font:700 21px/1 "Red Hat Text",sans-serif;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.meta{font-size:13px;font-weight:500;color:var(--mute);text-align:right}
+.score{display:flex;gap:5px;align-items:center}
+/* sette cerchietti: vuoti finché la quantità non è collocata, poi verdi o rossi; quello in gioco ha il bordo azzurro */
+.score i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--mute);opacity:.6}
+.score i.cur{border-color:var(--az);border-width:2px;opacity:1}
+.score i.ok{background:var(--ok);border-color:var(--ok);opacity:1}
+.score i.ko{background:var(--ko);border-color:var(--ko);opacity:1}
 button{font:inherit;cursor:pointer}
-.btn{display:block;width:100%;min-height:52px;border:0;border-radius:10px;background:var(--az);color:#fff;font-weight:700;font-size:17px}
+.btn{display:block;width:100%;min-height:52px;border:0;border-radius:10px;background:var(--az);color:#fff;font-weight:700;font-size:16px}
 .btn:disabled{background:var(--line);color:var(--mute);cursor:default}
+/* passaggio automatico: una barretta riempie il tasto mentre si aspetta */
+.btn.auto{position:relative;overflow:hidden}
+.btn.auto::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:100%;background:rgba(255,255,255,.6);transform-origin:left;animation:fill var(--auto,3s) linear forwards}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.btn.auto::after{animation:none;display:none}}
 .btn.ghost{background:transparent;color:var(--az2);border:2px solid var(--az)}
 .btn:focus-visible,.card.pending:focus-visible{outline:3px solid var(--az2);outline-offset:2px}
 /* schermata iniziale: fondo azzurro dell'icona, come le copertine dei giochi del NYT */
 #intro{position:fixed;inset:0;z-index:20;background:#A9E2EE;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 24px calc(24px + env(safe-area-inset-bottom));overflow-y:auto}
-.splash-logo{width:92px;height:92px;margin:0 0 18px;flex:none}
-#intro h1{font:700 clamp(42px,12vw,54px)/1 Georgia,serif;letter-spacing:-.02em;margin:0 0 14px}
-#intro .lead{font:400 clamp(20px,5.6vw,24px)/1.3 Georgia,serif;max-width:20em;margin:0 0 12px;text-wrap:balance}
-#intro .sub{font:400 16px/1.4 Georgia,serif;max-width:23em;margin:0 0 30px;color:#2a3b40;text-wrap:balance}
-.pill{min-width:210px;min-height:54px;padding:0 48px;border:0;border-radius:999px;background:#121212;color:#fff;font:700 18px "Red Hat Text",sans-serif;letter-spacing:.01em}
+.splash-logo{width:96px;height:96px;margin:0 0 20px;flex:none}
+.splash-logo .grid{transition:opacity .4s ease}
+.splash-logo.anim .grid{opacity:0}
+/* ogni barra sale da zero fino alla sua altezza, partendo dalla sua base (che ruota con il logo) */
+.splash-logo .b{transform-box:fill-box;transform-origin:center bottom}
+.splash-logo.anim .b{transform:scaleY(0)}
+.splash-logo.anim .b.on{transform:scaleY(1);transition:transform .22s cubic-bezier(.25,.8,.3,1)}
+.splash-logo.anim.done .grid{opacity:1}
+
+#intro h1{font:700 clamp(38px,11vw,48px)/1 "Red Hat Text",sans-serif;letter-spacing:-.03em;margin:0 0 14px}
+#intro .lead{font:500 clamp(18px,5vw,20px)/1.35 "Red Hat Text",sans-serif;max-width:20em;margin:0 0 12px;text-wrap:balance}
+#intro .sub{font:400 15px/1.45 "Red Hat Text",sans-serif;max-width:23em;margin:0 0 30px;color:#2a3b40;text-wrap:balance}
+.pill{min-width:210px;min-height:54px;padding:0 48px;border:0;border-radius:999px;background:#121212;color:#fff;font:700 17px "Red Hat Text",sans-serif;letter-spacing:.01em}
 .pill:hover{background:#2b2b2b}.pill:focus-visible{outline:3px solid #111;outline-offset:3px}
-.issue{margin-top:34px;font-size:16px;line-height:1.45}
-.issue b{display:block;font-size:19px}
+.issue{margin-top:34px;font-size:15px;line-height:1.45}
+.issue b{display:block;font-size:17px;font-weight:700}
 /* in alto: contatore e scheda da trascinare */
 .now{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line)}
-.now small{color:var(--mute);font-size:14px;font-weight:500}
-.tray{margin-top:8px;min-height:96px;border:2px dashed var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;padding:8px 12px;color:var(--mute);font-size:14px;text-align:center}
+.now small{color:var(--mute);font-size:13px;font-weight:600}
+.tray{margin-top:8px;min-height:96px;border:2px dashed var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;padding:8px 12px;color:var(--mute);font-size:13px;text-align:center}
 .tray.has{display:block;border:0;padding:0;text-align:left}
 .tray .card::before{display:none}
 .axis{font-size:13px;color:var(--mute);text-align:center;margin:10px 0 4px}
@@ -52,84 +71,69 @@ button{font:inherit;cursor:pointer}
 .line::before{content:"";position:absolute;left:7px;top:0;bottom:0;width:2px;background:var(--line)}
 .card{position:relative;background:var(--card);border-radius:10px;padding:10px 12px;border:2px solid transparent}
 .card::before{content:"";position:absolute;left:-20px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--bg);border:2px solid var(--mute)}
-.card .t{font:400 16px/1.3 Georgia,serif}
+.card .t{font:500 15px/1.35 "Red Hat Text",sans-serif}
 .card .d{font-size:13px;color:var(--mute);margin-top:2px}
-.card .v{font:700 19px/1.2 "Red Hat Text",sans-serif;white-space:nowrap}
-.card .u{font-weight:400;font-size:14px;color:var(--mute)}
+.card .v{font:700 18px/1.2 "Red Hat Text",sans-serif;white-space:nowrap}
+.card .u{font-weight:400;font-size:13px;color:var(--mute)}
 .card .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:4px}
 .card.start{border-color:var(--az)}.card.start::before{background:var(--az);border-color:var(--az)}
 .card.ok{background:var(--okbg);border-color:var(--ok)}.card.ok::before{background:var(--ok);border-color:var(--ok)}
 .card.ko{background:var(--kobg);border-color:var(--ko)}.card.ko::before{background:var(--ko);border-color:var(--ko)}
 .card.pending{border:2px solid var(--az);background:var(--bg);box-shadow:0 2px 8px rgba(0,0,0,.08);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 .card.pending::before{background:var(--az);border-color:var(--az)}
+.card.pending{color:var(--ink)}
 .card.pending .v{color:var(--az2)}
-.hint{font-size:13px;font-weight:700;color:var(--az2);white-space:nowrap}
+.card.pending .um{color:var(--mute)}
+/* la quantità da collocare: tutto in nero, titolo più marcato */
+.card.pending .t{font-weight:700;font-size:16px}
+.card.pending .d{color:var(--ink);font-size:14px;margin-top:3px}
+/* le schede già collocate: una riga sola, titolo a sinistra e valore a destra */
+.line .card:not(.pending){display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 10px}
+.line .card:not(.pending) .t{font-size:14px;line-height:1.3}
+.line .card:not(.pending) .row{margin-top:0;flex:none;flex-wrap:nowrap}
+.line .card:not(.pending) .v{font-size:16px;display:flex;flex-direction:column;align-items:flex-end;line-height:1.15;text-align:right}
+.card .um{font-weight:600;font-size:15px;color:var(--ink)}
+.hint{font-size:13px;font-weight:600;color:var(--az2);white-space:nowrap}
 .floating{position:fixed;z-index:30;margin:0;pointer-events:none;cursor:grabbing;box-shadow:0 12px 30px rgba(0,0,0,.25);transform:rotate(-1.5deg)}
 .floating::before{display:none}
 .drop{height:var(--h,80px);border:2px dashed var(--az);border-radius:10px;background:color-mix(in srgb,var(--az) 12%,transparent)}
 .card.new{animation:pop .5s ease}
 @keyframes pop{from{transform:scale(.96);opacity:.3}to{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){.card.new{animation:none}.floating{transform:none}}
-.gap{height:8px}
+.line>*+*{margin-top:5px}
 body.dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
 /* barra in basso */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
 .bar .in{max-width:488px;margin:0 auto}
-.msg{font-weight:700;margin:0 0 8px;font-size:16px}
+.msg{font-weight:700;margin:0 0 8px;font-size:15px}
 .msg.ok{color:var(--ok)}.msg.ko{color:var(--ko)}
 .msg span{font-weight:400;color:var(--ink)}
 /* fine */
-#end h1{font:700 30px/1.1 Georgia,serif;margin:28px 0 6px}
-.big{font:700 clamp(64px,22vw,96px)/1 Georgia,serif;color:var(--az2);margin:6px 0}
+#end h1{font:700 26px/1.1 "Red Hat Text",sans-serif;letter-spacing:-.02em;margin:28px 0 6px}
+.big{font:700 clamp(56px,20vw,84px)/1 "Red Hat Text",sans-serif;letter-spacing:-.03em;color:var(--az2);margin:6px 0}
 .squares{display:flex;gap:6px;margin:12px 0 20px;flex-wrap:wrap}
 .squares i{width:26px;height:26px;border-radius:5px;background:var(--ok)}.squares i.ko{background:var(--ko)}
 .list{margin:22px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
-.list li{padding:10px 0;border-bottom:1px solid var(--line);font:400 15px/1.4 Georgia,serif}
-.list b{font:700 16px "Red Hat Text",sans-serif;white-space:nowrap}
-.list .u{font:400 14px "Red Hat Text",sans-serif;color:var(--mute)}
-.list a{color:var(--az2);font-family:"Red Hat Text",sans-serif;font-size:14px}
-.copied{font-size:14px;color:var(--ok);min-height:20px;margin:6px 0}
+.list li{padding:10px 0;border-bottom:1px solid var(--line);font:400 14px/1.4 "Red Hat Text",sans-serif}
+.list b{font:700 15px "Red Hat Text",sans-serif;white-space:nowrap}
+.list .u{font:400 13px "Red Hat Text",sans-serif;color:var(--mute)}
+/* elenco finale: numero, a capo la quantità, a capo il titolo dell'articolo del Post */
+.list .qt{font-weight:500;margin-top:2px}
+.list a.art{display:block;margin-top:4px;color:var(--az2);font-weight:600;font-size:14px;line-height:1.35;text-decoration:none}
+.list a.art:hover{text-decoration:underline}
+.copied{font-size:13px;color:var(--ok);min-height:20px;margin:6px 0}
 .hide{display:none!important}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header id="top" class="hide">
-    <div class="logo"><svg viewBox="0 0 512 512" width="34" height="34" aria-hidden="true">
-  <rect width="512" height="512" rx="76" fill="#A9E2EE"/>
-  <defs><clipPath id="c"><rect x="120" y="120" width="272" height="272" rx="34"/></clipPath></defs>
-  <g clip-path="url(#c)">
-    <rect x="120" y="120" width="272" height="272" fill="#fff"/>
-    <rect x="120" y="324" width="68" height="68" fill="#17B4D4"/>
-    <rect x="188" y="266" width="68" height="126" fill="#17B4D4"/>
-    <rect x="256" y="196" width="68" height="196" fill="#F7C843"/>
-    <rect x="324" y="120" width="68" height="272" fill="#17B4D4"/>
-  </g>
-  <g fill="none" stroke="#111" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M188 120V392M256 120V392M324 120V392"/>
-    <path d="M120 324H188V266H256V196H324V120"/>
-    <rect x="120" y="120" width="272" height="272" rx="34"/>
-  </g>
-</svg>Grandezze</div>
+    <div class="logo"><svg viewBox="0 0 512 512" width="34" height="34" aria-hidden="true"><rect width="512" height="512" rx="76" fill="#A9E2EE"/><defs><clipPath id="lc1"><rect x="120" y="120" width="272" height="272" rx="34"/></clipPath></defs><g clip-path="url(#lc1)"><rect x="120" y="120" width="272" height="272" fill="#A9E2EE"/><path d="M188 120V392M256 120V392M324 120V392" stroke="#fff" stroke-width="16"/><g stroke="#fff" stroke-width="16" stroke-linejoin="round"><rect x="120" y="324" width="68" height="68" fill="#17B4D4"/><rect x="188" y="266" width="68" height="126" fill="#17B4D4"/><rect x="256" y="196" width="68" height="196" fill="#F7C843"/><rect x="324" y="120" width="68" height="272" fill="#17B4D4"/></g></g><rect x="120" y="120" width="272" height="272" rx="34" fill="none" stroke="#fff" stroke-width="16"/></svg>Grandezze</div>
     <div class="meta" id="date">30 novembre 2026</div>
   </header>
 
   <section id="intro">
-    <svg class="splash-logo" viewBox="110 110 292 292" aria-hidden="true">
-      <defs><clipPath id="c2"><rect x="120" y="120" width="272" height="272" rx="34"/></clipPath></defs>
-      <g clip-path="url(#c2)">
-        <rect x="120" y="120" width="272" height="272" fill="#fff"/>
-        <rect x="120" y="324" width="68" height="68" fill="#17B4D4"/>
-        <rect x="188" y="266" width="68" height="126" fill="#17B4D4"/>
-        <rect x="256" y="196" width="68" height="196" fill="#F7C843"/>
-        <rect x="324" y="120" width="68" height="272" fill="#17B4D4"/>
-      </g>
-      <g fill="none" stroke="#111" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M188 120V392M256 120V392M324 120V392"/>
-        <path d="M120 324H188V266H256V196H324V120"/>
-        <rect x="120" y="120" width="272" height="272" rx="34"/>
-      </g>
-    </svg>
+    <svg class="splash-logo" viewBox="110 110 292 292" aria-hidden="true"><defs><clipPath id="lc2"><rect x="120" y="120" width="272" height="272" rx="34"/></clipPath></defs><g clip-path="url(#lc2)"><g class="bars"><rect class="b" x="120" y="324" width="68" height="68" fill="#17B4D4"/><rect class="b" x="188" y="266" width="68" height="126" fill="#17B4D4"/><rect class="b" x="256" y="196" width="68" height="196" fill="#F7C843"/><rect class="b" x="324" y="120" width="68" height="272" fill="#17B4D4"/></g><g class="grid" fill="none" stroke="#fff" stroke-width="16" stroke-linejoin="round"><path d="M188 120V392M256 120V392M324 120V392"/><rect x="120" y="324" width="68" height="68"/><rect x="188" y="266" width="68" height="126"/><rect x="256" y="196" width="68" height="196"/><rect x="324" y="120" width="68" height="272"/></g></g><rect class="grid" x="120" y="120" width="272" height="272" rx="34" fill="none" stroke="#fff" stroke-width="16"/></svg>
     <h1>Grandezze</h1>
     <p class="lead">Otto quantità, una è già al suo posto. Metti in fila le altre sette, dalla più piccola alla più grande.</p>
     <p class="sub">Ogni quantità appartiene a un diverso ordine di grandezza (1, 10, 100, 1000…).</p>
@@ -140,7 +144,7 @@ body.dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
   <section id="game" class="hide">
     <div class="now">
       <div style="display:flex;justify-content:space-between;align-items:baseline">
-        <small id="count"></small><span class="score" id="score"></span>
+        <small id="count"></small><span class="score" id="score" role="img"></span>
       </div>
       <div class="tray" id="tray"></div>
     </div>
@@ -150,7 +154,7 @@ body.dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
   </section>
 
   <section id="end" class="hide">
-    <h1>Hai finito</h1>
+    <h1>That’s all folks!</h1>
     <div class="big" id="final"></div>
     <div class="squares" id="sq"></div>
     <button class="btn" id="copy">Copia il risultato</button>
@@ -169,14 +173,14 @@ body.dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
 {
 const P='https://www.ilpost.it/';
 const DATA=[
- {t:'Residenti nel comune di Bologna',d:'Dove si sono giocate le finali di Coppa Davis',v:391473,s:'391.473',u:'abitanti',src:'Istat',url:'https://www.tuttitalia.it/emilia-romagna/32-bologna/',start:true},
- {t:'Coppe Davis vinte in tutto dall\'Italia',d:'Domenica è arrivata la quarta di fila',v:5,s:'5',u:'coppe',src:'Il Post',url:P+'2026/11/29/italia-finale-coppa-davis-spagna-alcaraz-cobolli-musetti-berrettini/'},
- {t:'Valore medio di un pagamento con carta nei paesi dell\'euro',d:'Secondo l\'ultimo studio della BCE',v:35,s:'35',u:'euro',src:'Il Post',url:P+'2026/11/29/pagamenti-elettronici-superato-contanti-2026-sondaggio-bce/'},
- {t:'Superficie dell\'Iran',d:'In km². Nel paese cominciano a mancare elettricità e riscaldamento',v:1648195,s:'1.648.195',u:'km²',src:'Il Post',url:P+'2026/11/29/iran-austerita-crisi/'},
- {t:'Diametro dell\'asteroide Dimorphos',d:'Quello colpito nel 2022 dalla sonda DART della NASA',v:151,s:'151',u:'metri',src:'Il Post',url:'https://www.ilpost.it/flashes/foto-asteroide-sonda-dart-hera/'},
- {t:'Furti di metalli in Giappone',d:'Nel 2024, secondo la polizia giapponese',v:21000,s:'21.000',u:'furti',src:'Il Post',url:P+'2026/11/29/giappone-tetti-templi-shintoisti-rame-furti/'},
- {t:'Incassi mondiali di *Ti presento i miei*',d:'Il film del 2000 con Ben Stiller e Robert De Niro',v:330444045,s:'330,4 milioni',u:'di dollari',src:'Box Office Mojo',url:'https://www.boxofficemojo.com/title/tt0212338/credits'},
- {t:'PIL della Spagna',d:'Nel 2025. Domenica in Spagna si è votato',v:1.68e12,s:'1.680 miliardi',u:'di euro',src:'INE',url:'https://www.theolivepress.es/spain-news/2026/03/26/spains-economy-grew-2-8-in-2025-to-e1-68-trillion-more-than-france-and-italy'}
+ {t:'Residenti nel comune di Bologna',d:'Il capoluogo dell\'Emilia-Romagna',v:391473,s:'391.473',u:'abitanti',um:'#',art:P+'2026/11/29/italia-finale-coppa-davis-spagna-alcaraz-cobolli-musetti-berrettini/',at:'A Bologna l\'Italia ha vinto la Coppa Davis per la quarta volta di fila',start:true},
+ {t:'Coppe Davis vinte in tutto dall\'Italia',d:'La più importante competizione maschile di tennis per nazionali',v:5,s:'5',u:'coppe',um:'#',art:P+'2026/11/29/italia-finale-coppa-davis-spagna-alcaraz-cobolli-musetti-berrettini/',at:'L\'Italia ha vinto la Coppa Davis di tennis per la quarta volta di fila'},
+ {t:'Valore medio di un pagamento con carta nei paesi dell\'euro',d:'Secondo la Banca centrale europea',v:35,s:'35',u:'euro',um:'euro',art:P+'2026/11/29/pagamenti-elettronici-superato-contanti-2026-sondaggio-bce/',at:'Per la prima volta nei paesi dell\'euro si paga più con la carta che in contanti'},
+ {t:'Superficie dell\'Iran',d:'In Medio Oriente, tra l\'Iraq e l\'Afghanistan',v:1648195,s:'1.648.195',u:'km²',um:'km²',art:P+'2026/11/29/iran-austerita-crisi/',at:'In Iran cominciano a mancare elettricità e riscaldamento'},
+ {t:'Diametro dell\'asteroide Dimorphos',d:'Quello colpito nel 2022 dalla sonda DART della NASA',v:151,s:'151',u:'metri',um:'metri',art:P+'flashes/foto-asteroide-sonda-dart-hera/',at:'Le prime foto dell\'asteroide contro cui la NASA aveva fatto schiantare una sonda'},
+ {t:'Furti di metalli in Giappone',d:'Nel 2024, secondo la polizia giapponese',v:21000,s:'21.000',u:'furti',um:'#',art:P+'2026/11/29/giappone-tetti-templi-shintoisti-rame-furti/',at:'In Giappone rubano il rame dai tetti dei templi'},
+ {t:'Incassi mondiali di *Ti presento i miei*',d:'Il film del 2000 con Ben Stiller e Robert De Niro',v:330444045,s:'330,4 milioni',u:'di dollari',um:'dollari',art:P+'2026/11/28/ben-stiller/',at:'Ben Stiller torna a fare l\'attore comico con *Ti presento i Fotter*'},
+ {t:'PIL della Spagna',d:'Nel 2025, secondo l\'istituto di statistica spagnolo',v:1.68e12,s:'1.680 miliardi',u:'di euro',um:'euro',art:P+'2026/11/29/risultati-elezioni-spagna-2026/',at:'La destra ha vinto le elezioni in Spagna'}
 ];
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // i titoli delle opere si scrivono tra asterischi e vanno in corsivo
@@ -185,21 +189,70 @@ const plain=x=>String(x).replace(/\*/g,'');
 const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const start=DATA.find(x=>x.start), deck=DATA.filter(x=>!x.start);
-let placed,idx,pick,res,phase,last,pickDir='',drag=null;
+let placed,idx,pick,res,phase,last,pickDir='',drag=null,autoT=0,word='';
+// messaggi dopo ogni risposta: uno a caso, mai lo stesso due volte di fila
+const WORDS_OK=['Daje!','Yes!','Esatto!','Bingo!','Proprio così!'];
+const WORDS_KO=['Nope!','Non proprio.','Mannaggia!','Peccato!','Eh, no.'];
+function pickWord(list){let w;do{w=list[Math.floor(Math.random()*list.length)]}while(list.length>1&&w===word);return word=w}
+// dopo la risposta si passa da soli alla quantità successiva: più tempo se era sbagliata, per leggere il valore
+const AUTO_OK=3500,AUTO_KO=4500;
+function stopAuto(){clearTimeout(autoT);autoT=0;$('act').classList.remove('auto')}
 
-function reset(){placed=[{...start,st:'start'}];idx=0;pick=null;res=[];phase='pick';last=null;drag=null}
+function reset(){stopAuto();nodes.clear();dropEl=null;$('line').replaceChildren();placed=[{...start,st:'start'}];idx=0;pick=null;res=[];phase='pick';last=null;drag=null}
 function cur(){return deck[idx]}
 function correctSlot(v){let i=0;while(i<placed.length&&placed[i].v>v)i++;return i} // placed in ordine decrescente
 
 function cardHTML(c,cls){
   return `<div class="card ${cls||''}"><div class="t">${fmt(c.t)}</div><div class="row"><span class="v">${esc(c.s)} <span class="u">${esc(c.u)}</span></span></div></div>`;
 }
+// unità di misura della domanda: «#» (numero puro) nell'archivio, nel gioco non si mostra
+const unit=c=>c.um&&c.um!=='#'?c.um:'';
 function pendHTML(c){
-  return `<div class="card pending" id="pend" tabindex="0" role="button" aria-label="${esc(plain(c.t))}. Trascinala sulla linea, oppure usa le frecce su e giù e premi Invio per confermare."><div class="t">${fmt(c.t)}</div><div class="d">${fmt(c.d)}</div><div class="row"><span class="v">?</span><span class="hint">↕ Trascina</span></div></div>`;
+  const um=unit(c);
+  return `<div class="card pending" id="pend" tabindex="0" role="button" aria-label="${esc(plain(c.t))}${um?', in '+esc(um):''}. Trascinala sulla linea, oppure usa le frecce su e giù e premi Invio per confermare."><div class="t">${fmt(c.t)}</div><div class="d">${fmt(c.d)}</div><div class="row"><span class="v">?${um?` <span class="um">${esc(um)}</span>`:''}</span><span class="hint">↕ Trascina</span></div></div>`;
+}
+/* la linea tiene le stesse schede tra un disegno e l'altro: così quando cambia l'ordine
+   ogni scheda scivola dalla vecchia alla nuova posizione invece di saltare */
+const nodes=new Map();let dropEl=null;
+function nodeFor(p){
+  let el=nodes.get(p.t);
+  if(!el||el.dataset.st!==(p.st||'')){
+    const w=document.createElement('div');w.innerHTML=cardHTML(p,(p.st||'')+(p===last?' new':''));
+    el=w.firstElementChild;el.dataset.st=p.st||'';
+    el.addEventListener('animationend',()=>el.classList.remove('new'),{once:true});
+    nodes.set(p.t,el);
+  }
+  return el;
+}
+function layoutLine(at,c){
+  const line=$('line'),seq=placed.map(nodeFor);
+  if(at!==null){
+    let slot;
+    if(drag){if(!dropEl){dropEl=document.createElement('div');dropEl.className='drop'}dropEl.style.setProperty('--h',drag.h+'px');slot=dropEl}
+    else{const w=document.createElement('div');w.innerHTML=pendHTML(c);slot=w.firstElementChild}
+    seq.splice(at,0,slot);
+  }
+  const first=new Map();
+  if(!reduce)for(const el of line.children)first.set(el,el.getBoundingClientRect().top);
+  for(let i=0;i<seq.length;i++)if(line.children[i]!==seq[i])line.insertBefore(seq[i],line.children[i]||null);
+  while(line.children.length>seq.length)line.lastElementChild.remove();
+  if(reduce)return;
+  const moved=[];
+  for(const el of seq){
+    if(!first.has(el))continue;
+    el.style.transition='none';el.style.transform='';
+    const dy=first.get(el)-el.getBoundingClientRect().top;
+    if(Math.abs(dy)>.5){el.style.transform=`translateY(${dy}px)`;moved.push(el)}
+  }
+  if(!moved.length)return;
+  line.offsetHeight;
+  for(const el of moved){el.style.transition='transform .24s cubic-bezier(.2,.8,.2,1)';el.style.transform=''}
 }
 function render(){
   $('count').textContent=`Quantità ${idx+1} di ${deck.length}`;
-  {const n=res.filter(Boolean).length;$('score').textContent=n===1?'1 punto':`${n} punti`;}
+  {const n=res.filter(Boolean).length,sc=$('score');
+   sc.innerHTML=deck.map((_,i)=>`<i class="${i<res.length?(res[i]?'ok':'ko'):(i===idx&&phase==='pick'?'cur':'')}"></i>`).join('');
+   sc.setAttribute('aria-label',n===1?'1 punto':`${n} punti`);}
   const c=cur(),tray=$('tray');
   if(phase==='pick'){
     tray.style.minHeight=drag?drag.h+'px':'';
@@ -207,12 +260,7 @@ function render(){
     else{tray.className='tray';tray.textContent=drag?'Rilascia la quantità sopra, sotto o in mezzo alle altre':'Puoi ancora spostarla. Poi conferma in basso.'}
   }else tray.className='tray hide';
   const at=phase==='pick'?(drag?drag.target:pick):null;
-  let h='';
-  for(let i=0;i<=placed.length;i++){
-    if(at===i)h+=(drag?`<div class="drop" style="--h:${drag.h}px"></div>`:pendHTML(c))+'<div class="gap"></div>';
-    if(i<placed.length){const p=placed[i];h+=cardHTML(p,(p.st||'')+(p===last?' new':''))+'<div class="gap"></div>'}
-  }
-  $('line').innerHTML=h;
+  layoutLine(at,c);
   const act=$('act'),msg=$('msg');
   if(phase==='pick'){
     msg.classList.add('hide');
@@ -221,7 +269,7 @@ function render(){
   }else{
     const ok=res[res.length-1];
     msg.className='msg '+(ok?'ok':'ko');
-    msg.innerHTML=ok?`Giusto! <span>${esc(c.s)} ${esc(c.u)}</span>`:`Sbagliato. <span>Erano ${esc(c.s)} ${esc(c.u)}: ${pickDir}.</span>`;
+    msg.innerHTML=ok?`${esc(c.word)} <span>${esc(c.s)} ${esc(c.u)}</span>`:`${esc(c.word)} <span>Erano ${esc(c.s)} ${esc(c.u)}: ${pickDir}.</span>`;
     act.disabled=false;
     act.textContent=idx+1<deck.length?'Prossima quantità':'Vedi il risultato';
   }
@@ -230,13 +278,19 @@ function confirm(){
   const c=cur(),cs=correctSlot(c.v),ok=pick===cs;
   pickDir=cs<pick?'andava più in alto':'andava più in basso';
   res.push(ok);
+  c.word=pickWord(ok?WORDS_OK:WORDS_KO);
   last={...c,st:ok?'ok':'ko'};
   placed.splice(cs,0,last);
   phase='reveal';pick=null;render();
+  const ms=ok?AUTO_OK:AUTO_KO,act=$('act');
+  stopAuto();act.style.setProperty('--auto',ms+'ms');void act.offsetWidth;act.classList.add('auto');
+  autoT=setTimeout(next,ms);
   const el=document.querySelector('.card.new');
   if(el)el.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});
 }
 function next(){
+  if(phase!=='reveal')return;
+  stopAuto();
   idx++;
   if(idx>=deck.length)return finish();
   phase='pick';pick=null;last=null;render();
@@ -244,21 +298,27 @@ function next(){
 }
 
 /* trascinamento: la scheda segue il dito, la linea mostra dove cadrebbe */
+// quanto bisogna superare una scheda prima di scambiarsi di posto con lei (0,75 = tre quarti)
+const SWAP=.75;
 function targetAt(y){
-  const lineTop=$('line').getBoundingClientRect().top;
+  const line=$('line'),lineTop=line.getBoundingClientRect().top;
   const nowBottom=document.querySelector('.now').getBoundingClientRect().bottom;
   if(y<Math.max(lineTop,nowBottom)-6)return null;
-  // le schede sotto il segnaposto sono spostate in giù: si misurano come se non ci fosse
-  const shift=drag&&drag.target!==null?drag.h+8:0;
-  let i=0;
-  for(const el of $('line').querySelectorAll('.card:not(.pending)')){
-    const r=el.getBoundingClientRect();
-    const top=r.top-(shift&&i>=drag.target?shift:0);
-    if(y>top+r.height/2)i++;else break;
-  }
-  return i;
+  // centro della scheda trascinata, misurato dall'inizio della linea; le schede si misurano
+  // con offsetTop, cioè dove stanno davvero e non dove sono a metà animazione
+  const cy=y-drag.dy+drag.h/2-lineTop;
+  const cards=[...line.children].filter(el=>el.classList.contains('card')&&!el.classList.contains('pending'));
+  let t=drag.target;
+  if(t===null){t=0;for(const el of cards){if(cy>el.offsetTop+el.offsetHeight/2)t++;else break}return t}
+  // isteresi: si passa sotto (o sopra) una scheda solo quando la si è quasi superata
+  const below=cards[t],above=cards[t-1];
+  if(below&&cy>below.offsetTop+below.offsetHeight*SWAP)return t+1;
+  if(above&&cy<above.offsetTop+above.offsetHeight*(1-SWAP))return t-1;
+  return t;
 }
-function retarget(){const t=targetAt(drag.y);if(t!==drag.target){drag.target=t;render()}}
+function retarget(){
+  for(let k=0;k<12;k++){const t=targetAt(drag.y);if(t===drag.target)break;drag.target=t;render()}
+}
 function moveTo(x,y){
   drag.x=x;drag.y=y;
   drag.g.style.left=(x-drag.dx)+'px';drag.g.style.top=(y-drag.dy)+'px';
@@ -286,15 +346,26 @@ document.addEventListener('pointerdown',e=>{
   render();moveTo(e.clientX,e.clientY);
   drag.raf=requestAnimationFrame(tick);
 });
-document.addEventListener('pointermove',e=>{if(drag){e.preventDefault();moveTo(e.clientX,e.clientY)}},{passive:false});
+document.addEventListener('pointermove',e=>{if(drag&&!drag.landing){e.preventDefault();moveTo(e.clientX,e.clientY)}},{passive:false});
 function endDrag(e){
-  if(!drag)return;
-  cancelAnimationFrame(drag.raf);drag.g.remove();document.body.classList.remove('dragging');
-  const t=e.type==='pointerup'?drag.target:null;
-  drag=null;
-  if(t!==null)pick=t;
-  render();
-  const p=$('pend');if(p)p.focus({preventScroll:true});
+  if(!drag||drag.landing)return;
+  cancelAnimationFrame(drag.raf);
+  const t=e.type==='pointerup'?drag.target:null,g=drag.g;
+  const done=()=>{
+    g.remove();document.body.classList.remove('dragging');
+    drag=null;if(t!==null)pick=t;
+    render();
+    const p=$('pend');if(p)p.focus({preventScroll:true});
+  };
+  // quando la si lascia, la scheda scivola nel posto tratteggiato
+  if(t!==null&&dropEl&&dropEl.isConnected&&!reduce){
+    drag.landing=true;
+    const r=dropEl.getBoundingClientRect();
+    g.style.transition='left .2s ease-out,top .2s ease-out,width .2s ease-out,transform .2s ease-out,box-shadow .2s';
+    g.style.left=r.left+'px';g.style.top=r.top+'px';g.style.width=r.width+'px';
+    g.style.transform='none';g.style.boxShadow='none';
+    setTimeout(done,210);
+  }else done();
 }
 document.addEventListener('pointerup',endDrag);
 document.addEventListener('pointercancel',endDrag);
@@ -320,7 +391,7 @@ function finish(){
   $('sq').innerHTML=res.map(x=>`<i class="${x?'':'ko'}" title="${x?'giusto':'sbagliato'}"></i>`).join('');
   $('copied').textContent='';
   const sorted=[...DATA].sort((a,b)=>b.v-a.v);
-  $('sol').innerHTML=sorted.map(d=>`<li><b>${esc(d.s)}</b> <span class="u">${esc(d.u)}</span><br>${fmt(d.t)} · ${d.url?`<a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.src)}</a>`:esc(d.src)}</li>`).join('');
+  $('sol').innerHTML=sorted.map(d=>`<li><b>${esc(d.s)}</b> <span class="u">${esc(d.u)}</span><div class="qt">${fmt(d.t)}</div>${d.art?`<a class="art" href="${esc(d.art)}" target="_blank" rel="noopener">${fmt(d.at)} →</a>`:''}</li>`).join('');
   scrollTo({top:0});
 }
 function begin(){
@@ -342,6 +413,31 @@ $('copy').addEventListener('click',async()=>{
   catch(_){$('copied').textContent=t}
 });
 }
+
+/* logo animato nella schermata iniziale: il logo «ruota». In ognuna delle quattro posizioni le barre
+   salgono una alla volta, da zero alla loro altezza, dalla più piccola alla più grande (16 passi in tutto):
+   1. orizzontali, attaccate al lato sinistro, la più piccola in alto (il logo finale ruotato di 90° in senso orario)
+   2. verticali, appese al lato alto (ruotato di 180°)
+   3. orizzontali, attaccate al lato destro (ruotato di 270°)
+   4. verticali dal basso, la più piccola a sinistra: la posizione finale
+   Alla fine compare la griglia bianca. */
+(()=>{
+  const svg=document.querySelector('.splash-logo');
+  if(!svg||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const FRAME=250;                 // durata di ogni fotogramma, in millisecondi
+  const group=svg.querySelector('.bars'),bars=[...svg.querySelectorAll('.b')];
+  const ANGLES=[90,180,270,0];
+  svg.classList.add('anim');
+  let f=0;
+  const step=()=>{
+    if(f===16){svg.classList.add('done');return}
+    const phase=Math.floor(f/4),i=f%4;
+    if(i===0){group.setAttribute('transform',`rotate(${ANGLES[phase]} 256 256)`);bars.forEach(b=>b.classList.remove('on'))}
+    bars[i].classList.add('on');
+    f++;setTimeout(step,FRAME);
+  };
+  setTimeout(step,250);
+})();
 </script>
 </body>
 </html>
